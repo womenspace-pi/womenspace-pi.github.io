@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مساحة النساء على Pi</title>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<style>
+:root{--plum:#3b1f4a;--orchid:#8e3f86;--saffron:#e8a33d;--teal:#1f7a74;--bg:#f8f4fa;--card:#fff;--ink:#2a1833;--mute:#6b5a75;--line:#e3d6ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Readex Pro",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+header{background:var(--plum);color:#fff;padding:28px 20px 20px}
+.wrap{max-width:960px;margin:0 auto}
+h1{margin:0 0 6px;font-size:1.9rem}
+header p{margin:0;color:#e9d9f0;max-width:60ch}
+.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:16px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 16px}
+.pi{background:var(--saffron);color:var(--plum);font-weight:700}
+#who{font-size:.95rem;color:#f5e6c9}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;overflow-x:auto}
+nav button{background:none;border-radius:0;padding:14px 18px;color:var(--mute);white-space:nowrap;border-bottom:3px solid transparent}
+nav button[aria-selected=true]{color:var(--plum);font-weight:700;border-bottom-color:var(--orchid)}
+main{padding:24px 20px 60px}
+section{display:none}
+section.on{display:block}
+h2{color:var(--plum);margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 4px;font-size:1.05rem;color:var(--plum)}
+.tag{display:inline-block;font-size:.8rem;background:#efe3f3;color:var(--orchid);border-radius:20px;padding:0 10px}
+.price{color:var(--teal);font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.add{background:var(--teal);color:#fff;font-weight:600}
+form{background:var(--card);border:1px dashed var(--orchid);border-radius:12px;padding:16px;margin-top:20px;display:grid;gap:10px}
+form h3{margin:0;color:var(--plum)}
+input,textarea,select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff}
+.post{border-bottom:1px solid var(--line);padding:12px 0}
+.post b{color:var(--orchid)}
+#msg{margin-top:8px;font-size:.9rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>مساحة النساء على Pi</h1>
+  <p>مشاريع وخدمات ومنتجات وتعلّم ومجتمع، كلها من نساء لنساء، وتقبل Pi.</p>
+  <div class="bar"><span id="who">لم تسجّلي الدخول بعد</span><button class="pi" id="login">الدخول بحساب Pi</button></div>
+  <div id="msg" style="color:#e9d9f0"></div>
+</div></header>
+
+<nav><div class="wrap" role="tablist" id="tabs"></div></nav>
+
+<main><div class="wrap">
+
+<section id="directory">
+  <h2>دليل المشاريع النسائية</h2>
+  <p class="sub">مشاريع تقبل الدفع بـ Pi. أضيفي مشروعك ليجده الناس.</p>
+  <div class="grid" id="directory-list"></div>
+  <form data-target="directory">
+    <h3>أضيفي مشروعك</h3>
+    <input name="title" placeholder="اسم المشروع" required>
+    <input name="meta" placeholder="المجال (مثال: حلويات، تصميم)" required>
+    <textarea name="desc" rows="2" placeholder="وصف قصير" required></textarea>
+    <button class="add">إضافة للدليل</button>
+  </form>
+</section>
+
+<section id="services">
+  <h2>سوق الخدمات</h2>
+  <p class="sub">اعرضي مهارتك أو احجزي خدمة من سيدة موثوقة.</p>
+  <div class="grid" id="services-list"></div>
+  <form data-target="services">
+    <h3>اعرضي خدمتك</h3>
+    <input name="title" placeholder="اسم الخدمة" required>
+    <input name="meta" placeholder="السعر بـ Pi (مثال: 2)" inputmode="decimal" required>
+    <textarea name="desc" rows="2" placeholder="ماذا تقدّمين؟" required></textarea>
+    <button class="add">نشر الخدمة</button>
+  </form>
+</section>
+
+<section id="market">
+  <h2>سوق المنتجات اليدوية</h2>
+  <p class="sub">منتجات يدوية ورقمية بأيدي نساء.</p>
+  <div class="grid" id="market-list"></div>
+  <form data-target="market">
+    <h3>اعرضي منتجك</h3>
+    <input name="title" placeholder="اسم المنتج" required>
+    <input name="meta" placeholder="السعر بـ Pi" inputmode="decimal" required>
+    <textarea name="desc" rows="2" placeholder="وصف المنتج" required></textarea>
+    <button class="add">نشر المنتج</button>
+  </form>
+</section>
+
+<section id="academy">
+  <h2>الأكاديمية</h2>
+  <p class="sub">دورات قصيرة وورش تقدّمها نساء خبيرات.</p>
+  <div class="grid" id="academy-list"></div>
+  <form data-target="academy">
+    <h3>قدّمي دورة</h3>
+    <input name="title" placeholder="عنوان الدورة" required>
+    <input name="meta" placeholder="سعر الاشتراك بـ Pi" inputmode="decimal" required>
+    <textarea name="desc" rows="2" placeholder="ماذا ستتعلّم الطالبات؟" required></textarea>
+    <button class="add">نشر الدورة</button>
+  </form>
+</section>
+
+<section id="community">
+  <h2>المجتمع</h2>
+  <p class="sub">اسألي، شاركي خبرتك، وابحثي عن فرص.</p>
+  <div id="posts"></div>
+  <form id="postform">
+    <h3>اكتبي منشورًا</h3>
+    <textarea name="text" rows="3" placeholder="اكتبي هنا" required></textarea>
+    <button class="add">نشر</button>
+  </form>
+</section>
+
+</div></main>
+
+<script>
+var data={
+  directory:[
+    {title:"ركن الحلوى",meta:"حلويات منزلية",desc:"حلويات ومخبوزات بطلب مسبق وتوصيل داخل المدينة."},
+    {title:"خيوط",meta:"كروشيه وحرف",desc:"حقائب وإكسسوارات كروشيه بتصميم خاص."}
+  ],
+  services:[
+    {title:"ترجمة عربي/إنجليزي",meta:"1.5",desc:"ترجمة مستندات ومحتوى مواقع."},
+    {title:"تصميم شعار",meta:"3",desc:"شعار وهوية بصرية بسيطة للمشاريع الصغيرة."}
+  ],
+  market:[
+    {title:"قالب جدول أسبوعي",meta:"0.5",desc:"ملف PDF قابل للطباعة لتنظيم الأسبوع."},
+    {title:"صابون طبيعي",meta:"1",desc:"صابون يدوي بزيوت طبيعية."}
+  ],
+  academy:[
+    {title:"أساسيات التسويق للمشاريع الصغيرة",meta:"2",desc:"ست دروس قصيرة عن الوصول لعملائك."}
+  ]
+};
+var tabs=[["directory","دليل المشاريع"],["services","الخدمات"],["market","المنتجات"],["academy","الأكاديمية"],["community","المجتمع"]];
+var tabBox=document.getElementById("tabs");
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function show(id){
+  tabs.forEach(function(t){document.getElementById(t[0]).classList.toggle("on",t[0]===id)});
+  Array.prototype.forEach.call(tabBox.children,function(b){b.setAttribute("aria-selected",b.dataset.id===id)});
+  try{history.replaceState(null,"","#"+id)}catch(e){}
+}
+tabs.forEach(function(t){
+  var b=document.createElement("button");b.textContent=t[1];b.dataset.id=t[0];b.setAttribute("role","tab");
+  b.onclick=function(){show(t[0])};tabBox.appendChild(b);
+});
+function render(key){
+  var box=document.getElementById(key+"-list");box.innerHTML="";
+  data[key].forEach(function(it){
+    var priced=(key!=="directory");
+    var c=document.createElement("div");c.className="card";
+    c.innerHTML="<h3>"+esc(it.title)+"</h3>"+(priced?"<span class='price'>"+esc(it.meta)+" Pi</span>":"<span class='tag'>"+esc(it.meta)+"</span>")+"<p>"+esc(it.desc)+"</p>"+(priced?"<div class='row'><button class='add buy'>اطلبي بـ Pi</button></div>":"");
+    if(priced){c.querySelector(".buy").onclick=function(){pay(it)}}
+    box.appendChild(c);
+  });
+}
+Object.keys(data).forEach(render);
+
+document.querySelectorAll("form[data-target]").forEach(function(f){
+  f.onsubmit=function(e){
+    e.preventDefault();
+    var o={};new FormData(f).forEach(function(v,k){o[k]=v});
+    data[f.dataset.target].unshift(o);render(f.dataset.target);f.reset();
+  };
+});
+
+var posts=[{name:"سارة",text:"هل جرّبتِ أحد منكن بيع منتجات رقمية بـ Pi؟ أحتاج نصيحة للبداية."}];
+function renderPosts(){
+  var box=document.getElementById("posts");box.innerHTML="";
+  posts.forEach(function(p){var d=document.createElement("div");d.className="post";d.innerHTML="<b>"+esc(p.name)+"</b><p>"+esc(p.text)+"</p>";box.appendChild(d)});
+}
+renderPosts();
+var user=null;
+document.getElementById("postform").onsubmit=function(e){
+  e.preventDefault();
+  var t=this.text.value.trim();if(!t)return;
+  posts.unshift({name:user?user.username:"زائرة",text:t});renderPosts();this.reset();
+};
+
+var msg=document.getElementById("msg");
+try{Pi.init({version:"2.0",sandbox:true})}catch(e){msg.textContent="افتحي الصفحة من متصفح Pi لتفعيل الدخول والدفع."}
+document.getElementById("login").onclick=function(){
+  try{
+    Pi.authenticate(["username","payments"],function(p){console.log("incomplete payment",p)}).then(function(auth){
+      user=auth.user;document.getElementById("who").textContent="أهلًا "+user.username;msg.textContent="";
+    }).catch(function(){msg.textContent="تعذّر تسجيل الدخول. حاولي من متصفح Pi."});
+  }catch(e){msg.textContent="افتحي الصفحة من متصفح Pi لتسجيل الدخول."}
+};
+function pay(it){
+  if(!user){msg.textContent="سجّلي الدخول بحساب Pi أولًا.";window.scrollTo(0,0);return}
+  var amount=parseFloat(it.meta);if(!(amount>0)){msg.textContent="سعر غير صالح.";return}
+  try{
+    Pi.createPayment({amount:amount,memo:it.title,metadata:{item:it.title}},{
+      onReadyForServerApproval:function(id){console.log("approve",id)},
+      onReadyForServerCompletion:function(id,txid){console.log("complete",id,txid)},
+      onCancel:function(){msg.textContent="تم إلغاء الدفع."},
+      onError:function(err){msg.textContent="حدث خطأ في الدفع."}
+    });
+  }catch(e){msg.textContent="الدفع يعمل داخل متصفح Pi فقط."}
+}
+show((location.hash||"#directory").slice(1).replace(/[^a-z]/g,"")||"directory");
+if(!document.querySelector("section.on"))show("directory");
+</script>
+</body>
+</html>
