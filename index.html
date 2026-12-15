@@ -183,7 +183,7 @@ document.getElementById("postform").onsubmit=function(e){
 };
 
 var msg=document.getElementById("msg");
-try{Pi.init({version:"2.0",sandbox:true})}catch(e){msg.textContent="افتحي الصفحة من متصفح Pi لتفعيل الدخول والدفع."}
+try{Pi.init({version:"2.0",sandbox: false})}catch(e){msg.textContent="افتحي الصفحة من متصفح Pi لتفعيل الدخول والدفع."}
 document.getElementById("login").onclick=function(){
   try{
     Pi.authenticate(["username","payments"],function(p){console.log("incomplete payment",p)}).then(function(auth){
